@@ -4,13 +4,15 @@
 
 [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Datastar](https://img.shields.io/badge/Hypermedia-Datastar-4F46E5)](https://data-star.dev/)
-[![Status](https://img.shields.io/badge/status-v0.2.0-blue)](.agents/specs/tasks.md)
+[![Packagist Version](https://img.shields.io/packagist/v/joelpaginasweb/omephy)](https://packagist.org/packages/joelpaginasweb/omephy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/status-v0.2.0-blue)](.agents/specs/tasks.md)
+
 
 > **Status:** `v0.2.0` (post-`plan-upgrade-v2`, verified). Minimal core, Datastar SSE integration, SPA morphing navigation, Web Component isolation, BFF `ApiClient`, nested layouts, Streaming SSR, prefetch, CSRF/CSP guards, debug overlay, and PHPUnit + Playwright suites are verified. Ready for contributor feedback and production pilot projects.
 
 ⚠️ Development Status (Early Alpha — Not Production-Ready)
-Omephy is currently under active development and has not been released for production use. While the core architecture (v0.2.0) is functional and verified with automated tests, the repository is currently structured as an all-in-one monolithic demo rather than a standalone Composer package (type: library) + project skeleton. Adopting it in external projects currently requires manual copying rather than a clean composer create-project workflow.
+Omephy is currently under active development and has not been released for production use. While the core architecture (v0.2.0) is functional and verified with automated tests, the repository is currently structured as an all-in-one monolithic demo.  To install this version, consult the Quick Start section.
 
 ---
 
@@ -82,11 +84,15 @@ Modern SPA development often forces teams into heavy client-side stacks—Virtua
 
 ### Installation & Local Run
 
+Create a new Omephy project via Composer:
+
 ```bash
-git clone https://github.com/joelpaginasweb/omephy.git
-cd omephy
-composer install
+composer create-project joelpaginasweb/omephy my-app
+cd my-app
 ```
+
+*(For framework contributors cloning the repository directly: `git clone https://github.com/joelpaginasweb/omephy.git && cd omephy && composer install`)*
+
 
 Run with PHP's built-in server:
 
@@ -231,7 +237,7 @@ Pages act as a thin BFF over any external REST/JSON backend (Laravel, Symfony, A
 
 We welcome contributors who share a passion for **Hypermedia, clean PHP, and web standards over bloat**.
 
-**AI-Assisted Development: This project was architected, implemented, and tested using an AI-assisted agentic workflow under human direction, review, and verification (see AGENTS.md and .agents/).
+**AI-Assisted Development: This project was architected, implemented, and tested using an AI-assisted agentic workflow under human direction, review, and verification (see AGENTS.md and .agents/).**
 
 Before making changes, please read:
 1. [`AGENTS.md`](AGENTS.md) — Core rules, strict boundaries (what Omephy is and is not), and coding conventions.
