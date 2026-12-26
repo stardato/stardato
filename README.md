@@ -231,6 +231,8 @@ Pages act as a thin BFF over any external REST/JSON backend (Laravel, Symfony, A
 
 We welcome contributors who share a passion for **Hypermedia, clean PHP, and web standards over bloat**.
 
+**AI-Assisted Development: This project was architected, implemented, and tested using an AI-assisted agentic workflow under human direction, review, and verification (see AGENTS.md and .agents/).
+
 Before making changes, please read:
 1. [`AGENTS.md`](AGENTS.md) — Core rules, strict boundaries (what Omephy is and is not), and coding conventions.
 2. [`.agents/rfcs/rfc-001.md`](.agents/rfcs/rfc-001.md), [`.agents/rfcs/rfc-002.md`](.agents/rfcs/rfc-002.md), [`.agents/rfcs/rfc-003.md`](.agents/rfcs/rfc-003.md) — Vision, technical contracts, and MVP specification.
