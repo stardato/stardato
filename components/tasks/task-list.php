@@ -7,7 +7,7 @@ $status = (string) ($props['status'] ?? 'all');
 
 <ul id="task-list" class="task-list">
     <?php if ($tasks === []): ?>
-        <li class="task-empty">Sin tareas para este filtro. Crea la primera con el formulario.</li>
+        <li class="task-empty">No tasks for this filter. Create the first one with the form.</li>
     <?php endif; ?>
 
     <?php foreach ($tasks as $task): ?>
@@ -15,8 +15,8 @@ $status = (string) ($props['status'] ?? 'all');
         <li class="task-item<?= $completed ? ' is-completed' : '' ?>" style="<?= $e($vtName('task-' . $task['id'])) ?>">
             <div class="task-main">
                 <a class="task-title" href="<?= $e($url('/tasks/' . $task['id'])) ?>"><?= $e($task['title']) ?></a>
-                <span class="badge badge-status-<?= $e($task['status']) ?>"><?= $completed ? 'Completada' : 'Pendiente' ?></span>
-                <span class="badge badge-priority">Prioridad <?= $e(\Omephy\Demo\TaskStore::priorityLabel((int) $task['priority'])) ?> (<?= (int) $task['priority'] ?>)</span>
+                <span class="badge badge-status-<?= $e($task['status']) ?>"><?= $completed ? 'Completed' : 'Pending' ?></span>
+                <span class="badge badge-priority">Priority <?= $e(\Omephy\Demo\TaskStore::priorityLabel((int) $task['priority'])) ?> (<?= (int) $task['priority'] ?>)</span>
                 <?php if ($task['notes'] !== ''): ?>
                     <p class="task-notes"><?= $e($task['notes']) ?></p>
                 <?php endif; ?>
@@ -30,7 +30,7 @@ $status = (string) ($props['status'] ?? 'all');
                 <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
                 <input type="hidden" name="q" value="<?= $e($q) ?>">
                 <input type="hidden" name="status" value="<?= $e($status) ?>">
-                <button class="btn" type="submit"><?= $completed ? 'Reabrir' : 'Completar' ?></button>
+                <button class="btn" type="submit"><?= $completed ? 'Reopen' : 'Complete' ?></button>
             </form>
         </li>
     <?php endforeach; ?>

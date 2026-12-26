@@ -1,5 +1,5 @@
 <?php
-$setTitle('Tareas — Omephy Workspace');
+$setTitle('Tasks — Omephy Workspace');
 
 $store = new \Omephy\Demo\TaskStore();
 
@@ -69,8 +69,8 @@ $signalsJson = $e(json_encode([
 ?>
 
 <section class="page-hero">
-    <h1>Tablero de tareas</h1>
-    <p>Busca y filtra en vivo vía SSE, crea tareas sin recargar y abre el detalle para editar notas. Sin JavaScript, el formulario de filtro y los envíos siguen funcionando como peticiones HTTP clásicas.</p>
+    <h1>Task board</h1>
+    <p>Search and filter live over SSE, create tasks without reloading, and open a task to edit its notes. Without JavaScript, the filter form and submissions keep working as classic HTTP requests.</p>
 </section>
 
 <div data-signals="<?= $signalsJson ?>">
@@ -80,39 +80,39 @@ $signalsJson = $e(json_encode([
                 type="search"
                 name="q"
                 value="<?= $e($q) ?>"
-                placeholder="Buscar tareas…"
-                aria-label="Buscar tareas"
+                placeholder="Search tasks…"
+                aria-label="Search tasks"
                 data-bind="q"
                 data-on:input__debounce.500ms="@get('<?= $e($url('/api/tasks-filter')) ?>')"
             >
             <select
                 name="status"
-                aria-label="Filtrar por estado"
+                aria-label="Filter by status"
                 data-bind="filter"
                 data-on:change="@get('<?= $e($url('/api/tasks-filter')) ?>')"
             >
-                <option value="all"<?= $filter === 'all' ? ' selected' : '' ?>>Todas</option>
-                <option value="pending"<?= $filter === 'pending' ? ' selected' : '' ?>>Pendientes</option>
-                <option value="completed"<?= $filter === 'completed' ? ' selected' : '' ?>>Completadas</option>
+                <option value="all"<?= $filter === 'all' ? ' selected' : '' ?>>All</option>
+                <option value="pending"<?= $filter === 'pending' ? ' selected' : '' ?>>Pending</option>
+                <option value="completed"<?= $filter === 'completed' ? ' selected' : '' ?>>Completed</option>
             </select>
-            <button class="btn" type="submit">Filtrar</button>
+            <button class="btn" type="submit">Filter</button>
         </form>
 
-        <div class="actions" role="group" aria-label="Filtros rápidos">
-            <button class="btn" type="button" data-on:click="$filter = 'all'; @get('<?= $e($url('/api/tasks-filter')) ?>')">Todas</button>
-            <button class="btn" type="button" data-on:click="$filter = 'pending'; @get('<?= $e($url('/api/tasks-filter')) ?>')">Pendientes</button>
-            <button class="btn" type="button" data-on:click="$filter = 'completed'; @get('<?= $e($url('/api/tasks-filter')) ?>')">Completadas</button>
+        <div class="actions" role="group" aria-label="Quick filters">
+            <button class="btn" type="button" data-on:click="$filter = 'all'; @get('<?= $e($url('/api/tasks-filter')) ?>')">All</button>
+            <button class="btn" type="button" data-on:click="$filter = 'pending'; @get('<?= $e($url('/api/tasks-filter')) ?>')">Pending</button>
+            <button class="btn" type="button" data-on:click="$filter = 'completed'; @get('<?= $e($url('/api/tasks-filter')) ?>')">Completed</button>
         </div>
 
         <p class="task-counts">
-            Mostrando <strong data-text="$taskShown"></strong> de <strong data-text="$taskTotal"></strong> tareas
-            · Pendientes: <strong data-text="$taskPending"></strong>
-            · Completadas: <strong data-text="$taskCompleted"></strong>
+            Showing <strong data-text="$taskShown"></strong> of <strong data-text="$taskTotal"></strong> tasks
+            · Pending: <strong data-text="$taskPending"></strong>
+            · Completed: <strong data-text="$taskCompleted"></strong>
         </p>
     </div>
 
     <div class="card">
-        <h2 class="card-heading">Nueva tarea</h2>
+        <h2 class="card-heading">New task</h2>
 
         <div id="task-create-errors">
             <?php if ($error !== ''): ?>
@@ -129,24 +129,24 @@ $signalsJson = $e(json_encode([
             <input type="hidden" name="action" value="create">
 
             <label class="field">
-                Título
-                <input type="text" name="title" value="<?= $e($initialTitle) ?>" placeholder="Título de la tarea" data-bind="newTitle">
+                Title
+                <input type="text" name="title" value="<?= $e($initialTitle) ?>" placeholder="Task title" data-bind="newTitle">
             </label>
 
             <label class="field">
-                Notas (opcional)
-                <textarea name="notes" rows="2" placeholder="Notas opcionales" data-bind="newNotes"><?= $e($initialNotes) ?></textarea>
+                Notes (optional)
+                <textarea name="notes" rows="2" placeholder="Optional notes" data-bind="newNotes"><?= $e($initialNotes) ?></textarea>
             </label>
 
             <?= $component('tasks/priority-slider', [
                 'value' => $initialPriority,
                 'name' => 'priority',
                 'bind' => 'newPriority',
-                'label' => 'Prioridad (60 FPS)',
+                'label' => 'Priority (60 FPS)',
             ]) ?>
 
             <div class="actions">
-                <button class="btn btn-primary" type="submit">Crear tarea</button>
+                <button class="btn btn-primary" type="submit">Create task</button>
             </div>
         </form>
     </div>

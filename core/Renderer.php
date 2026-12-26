@@ -67,7 +67,7 @@ final class Renderer
 
                 $placeholder = $fallback !== ''
                     ? $fallback
-                    : '<div id="' . $id . '" data-omephy-deferred>Cargando…</div>';
+                    : '<div id="' . $id . '" data-omephy-deferred>Loading…</div>';
 
                 if (!str_contains($placeholder, 'id="' . $id . '"')) {
                     $placeholder = '<div id="' . $id . '" data-omephy-deferred>' . $placeholder . '</div>';

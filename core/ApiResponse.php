@@ -236,7 +236,7 @@ final class ApiResponse
         $message = $this->firstValidationError()
             ?? (is_string($data['message'] ?? null) ? $data['message'] : null)
             ?? (is_string($data['title'] ?? null) ? $data['title'] : null)
-            ?? ($this->error ?? 'La petición a la API ha fallado.');
+            ?? ($this->error ?? 'The API request failed.');
 
         return [
             $prefix . 'ErrorMessage' => $message,

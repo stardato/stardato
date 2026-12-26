@@ -9,7 +9,7 @@ $time = date('H:i:s');
 return $datastar->sse(static function ($sse) use ($next, $time): void {
     $sse->patchElements(
         "<div id=\"server-output\" class=\"server-box updated\">"
-        . "Respuesta SSE desde PHP a las <strong>$time</strong> · Nuevo count: <strong>$next</strong>"
+        . "SSE response from PHP at <strong>$time</strong> · New count: <strong>$next</strong>"
         . "</div>"
     );
     $sse->patchSignals(['count' => $next]);

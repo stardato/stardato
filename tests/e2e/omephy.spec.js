@@ -20,7 +20,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('SPA navigation', () => {
   test('navigates without destroying #omephy-app; back/forward restore URL and title', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Inicio/);
+    await expect(page).toHaveTitle(/Home/);
 
     const sameLayoutNode = async () =>
       page.evaluate(() => window.__omephyAppNode === document.getElementById('omephy-app'));
@@ -30,27 +30,27 @@ test.describe('SPA navigation', () => {
     });
     expect(await sameLayoutNode()).toBe(true);
 
-    await page.getByRole('link', { name: 'Acerca', exact: true }).click();
+    await page.getByRole('link', { name: 'About', exact: true }).click();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page).toHaveTitle(/Acerca/);
-    await expect(page.getByText('Acerca de Omephy')).toBeVisible();
+    await expect(page).toHaveTitle(/About/);
+    await expect(page.getByText('About Omephy')).toBeVisible();
     expect(await sameLayoutNode()).toBe(true);
 
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page).toHaveTitle(/Inicio/);
+    await expect(page).toHaveTitle(/Home/);
     expect(await sameLayoutNode()).toBe(true);
 
     await page.goForward();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page).toHaveTitle(/Acerca/);
+    await expect(page).toHaveTitle(/About/);
     expect(await sameLayoutNode()).toBe(true);
   });
 
   test('restores scroll position on popstate', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 350 });
     await page.goto('/');
-    await expect(page).toHaveTitle(/Inicio/);
+    await expect(page).toHaveTitle(/Home/);
 
     await page.evaluate(() => window.scrollTo(0, 600));
     await page.waitForFunction(() => (history.state?.scrollY ?? 0) > 100);
@@ -68,10 +68,10 @@ test.describe('Datastar SSE', () => {
   test('server ping patches elements and signals', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('button', { name: /Consultar al servidor/ }).click();
+    await page.getByRole('button', { name: /Query the PHP server/ }).click();
 
-    await expect(page.locator('#server-output')).toContainText('Respuesta SSE desde PHP');
-    await expect(page.locator('#server-output')).toContainText('Nuevo count:');
+    await expect(page.locator('#server-output')).toContainText('SSE response from PHP');
+    await expect(page.locator('#server-output')).toContainText('New count:');
     await expect(page.locator('[data-text="$count"]')).toHaveText('1');
   });
 
@@ -90,8 +90,8 @@ test.describe('Datastar SSE', () => {
 
     await expect(page.locator('[data-text="$padNote"]')).toHaveText('hola wc');
 
-    await page.getByRole('button', { name: /Consultar al servidor/ }).click();
-    await expect(page.locator('#server-output')).toContainText('Respuesta SSE desde PHP');
+    await page.getByRole('button', { name: /Query the PHP server/ }).click();
+    await expect(page.locator('#server-output')).toContainText('SSE response from PHP');
 
     const preserved = await pad.evaluate((el) => ({
       count: el.shadowRoot.querySelector('#wc-count')?.textContent,
@@ -106,43 +106,43 @@ test.describe('Datastar SSE', () => {
 test.describe('Reference Demo SPA (TaskBoard)', () => {
   test('dashboard metrics link to /tasks without destroying the shell', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText('Actividad reciente')).toBeVisible();
-    await expect(page.getByText('Tareas totales')).toBeVisible();
+    await expect(page.getByText('Recent activity')).toBeVisible();
+    await expect(page.getByText('Total tasks')).toBeVisible();
 
     const bootTime = await page.locator('#layout-boot-time').textContent();
-    await page.getByRole('link', { name: 'Abrir tablero de tareas' }).click();
+    await page.getByRole('link', { name: 'Open the task board' }).click();
     await expect(page).toHaveURL(/\/tasks$/);
-    await expect(page).toHaveTitle(/Tareas/);
-    await expect(page.locator('#task-list')).toContainText('Preparar el informe semanal');
+    await expect(page).toHaveTitle(/Tasks/);
+    await expect(page.locator('#task-list')).toContainText('Prepare the weekly report');
     expect(await page.locator('#layout-boot-time').textContent()).toBe(bootTime);
   });
 
   test('live search and status filters patch only the task list', async ({ page }) => {
     await page.goto('/tasks');
 
-    await page.getByPlaceholder('Buscar tareas…').fill('informe');
-    await expect(page.locator('#task-list')).toContainText('Preparar el informe semanal');
-    await expect(page.locator('#task-list')).not.toContainText('Corregir el enlace de Acerca');
+    await page.getByPlaceholder('Search tasks…').fill('weekly');
+    await expect(page.locator('#task-list')).toContainText('Prepare the weekly report');
+    await expect(page.locator('#task-list')).not.toContainText('Fix the About link');
     await expect(page.locator('[data-text="$taskShown"]')).toHaveText('1');
 
-    await page.getByPlaceholder('Buscar tareas…').fill('');
-    await page.getByRole('button', { name: 'Completadas', exact: true }).click();
-    await expect(page.locator('#task-list')).toContainText('Revisar la navegación SPA');
-    await expect(page.locator('#task-list')).not.toContainText('Preparar el informe semanal');
+    await page.getByPlaceholder('Search tasks…').fill('');
+    await page.getByRole('button', { name: 'Completed', exact: true }).click();
+    await expect(page.locator('#task-list')).toContainText('Review SPA navigation');
+    await expect(page.locator('#task-list')).not.toContainText('Prepare the weekly report');
 
-    await page.getByRole('button', { name: 'Pendientes', exact: true }).click();
-    await expect(page.locator('#task-list')).toContainText('Preparar el informe semanal');
-    await expect(page.locator('#task-list')).not.toContainText('Revisar la navegación SPA');
+    await page.getByRole('button', { name: 'Pending', exact: true }).click();
+    await expect(page.locator('#task-list')).toContainText('Prepare the weekly report');
+    await expect(page.locator('#task-list')).not.toContainText('Review SPA navigation');
   });
 
   test('create validation keeps typed input; success patches list and slider survives', async ({ page }) => {
     await page.goto('/tasks');
 
     // Validation error patches only the error block (SSE), typed notes survive.
-    await page.getByPlaceholder('Notas opcionales').fill('borrador e2e');
-    await page.getByRole('button', { name: 'Crear tarea' }).click();
-    await expect(page.locator('#task-create-errors')).toContainText('El título de la tarea es obligatorio.');
-    await expect(page.getByPlaceholder('Notas opcionales')).toHaveValue('borrador e2e');
+    await page.getByPlaceholder('Optional notes').fill('borrador e2e');
+    await page.getByRole('button', { name: 'Create task' }).click();
+    await expect(page.locator('#task-create-errors')).toContainText('The task title is required.');
+    await expect(page.getByPlaceholder('Optional notes')).toHaveValue('borrador e2e');
 
     // Priority slider: props-down value, events-up, survives a list patch.
     const slider = page.locator('omephy-priority-slider input[type="range"]').first();
@@ -150,44 +150,44 @@ test.describe('Reference Demo SPA (TaskBoard)', () => {
       el.value = '4';
       el.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    await expect(page.locator('omephy-priority-slider output').first()).toContainText('Alta (4)');
+    await expect(page.locator('omephy-priority-slider output').first()).toContainText('High (4)');
 
-    await page.getByPlaceholder('Buscar tareas…').fill('informe');
-    await expect(page.locator('#task-list')).toContainText('Preparar el informe semanal');
+    await page.getByPlaceholder('Search tasks…').fill('weekly');
+    await expect(page.locator('#task-list')).toContainText('Prepare the weekly report');
     await expect(slider).toHaveValue('4');
-    await page.getByPlaceholder('Buscar tareas…').fill('');
+    await page.getByPlaceholder('Search tasks…').fill('');
 
-    const title = `Tarea E2E ${Date.now()}`;
-    await page.getByPlaceholder('Título de la tarea').fill(title);
-    await page.getByRole('button', { name: 'Crear tarea' }).click();
+    const title = `E2E task ${Date.now()}`;
+    await page.getByPlaceholder('Task title').fill(title);
+    await page.getByRole('button', { name: 'Create task' }).click();
     await expect(page.locator('#task-list')).toContainText(title);
-    await expect(page.getByPlaceholder('Título de la tarea')).toHaveValue('');
+    await expect(page.getByPlaceholder('Task title')).toHaveValue('');
     await expect(slider).toHaveValue('4');
   });
 
   test('toggle flips status in place and detail edit updates title, notes and priority', async ({ page }) => {
     await page.goto('/tasks');
 
-    const item = page.locator('.task-item', { hasText: 'Preparar el informe semanal' });
-    await item.getByRole('button', { name: 'Completar' }).click();
-    await expect(item).toContainText('Completada');
+    const item = page.locator('.task-item', { hasText: 'Prepare the weekly report' });
+    await item.getByRole('button', { name: 'Complete' }).click();
+    await expect(item).toContainText('Completed');
 
-    await item.getByRole('link', { name: 'Preparar el informe semanal' }).click();
+    await item.getByRole('link', { name: 'Prepare the weekly report' }).click();
     await expect(page).toHaveURL(/\/tasks\/1$/);
-    await expect(page).toHaveTitle(/Tarea #1/);
+    await expect(page).toHaveTitle(/Task #1/);
 
-    await page.locator('#task-detail textarea').fill('Notas editadas en el detalle');
+    await page.locator('#task-detail textarea').fill('Notes edited in the detail');
     const slider = page.locator('#task-detail omephy-priority-slider input[type="range"]');
     await slider.evaluate((el) => {
       el.value = '5';
       el.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    await expect(page.locator('#task-detail omephy-priority-slider output')).toContainText('Alta (5)');
+    await expect(page.locator('#task-detail omephy-priority-slider output')).toContainText('High (5)');
 
-    await page.getByRole('button', { name: 'Guardar cambios' }).click();
-    await expect(page.locator('#task-detail')).toContainText('Prioridad Alta (5)');
-    await expect(page.locator('#task-detail')).toContainText('Completada');
-    await expect(page.locator('#task-detail textarea')).toHaveValue('Notas editadas en el detalle');
+    await page.getByRole('button', { name: 'Save changes' }).click();
+    await expect(page.locator('#task-detail')).toContainText('Priority High (5)');
+    await expect(page.locator('#task-detail')).toContainText('Completed');
+    await expect(page.locator('#task-detail textarea')).toHaveValue('Notes edited in the detail');
   });
 
   test('demo flows produce zero console/page errors', async ({ page }) => {
@@ -198,15 +198,15 @@ test.describe('Reference Demo SPA (TaskBoard)', () => {
     page.on('pageerror', (err) => errors.push(err.message));
 
     await page.goto('/');
-    await page.getByRole('button', { name: /Consultar al servidor/ }).click();
-    await expect(page.locator('#server-output')).toContainText('Respuesta SSE desde PHP');
+    await page.getByRole('button', { name: /Query the PHP server/ }).click();
+    await expect(page.locator('#server-output')).toContainText('SSE response from PHP');
 
-    await page.getByRole('link', { name: 'Tareas', exact: true }).click();
+    await page.getByRole('link', { name: 'Tasks', exact: true }).click();
     await expect(page).toHaveURL(/\/tasks$/);
-    await page.getByPlaceholder('Buscar tareas…').fill('informe');
-    await expect(page.locator('#task-list')).toContainText('Preparar el informe semanal');
+    await page.getByPlaceholder('Search tasks…').fill('weekly');
+    await expect(page.locator('#task-list')).toContainText('Prepare the weekly report');
 
-    await page.locator('.task-item', { hasText: 'Corregir el enlace de Acerca' }).getByRole('link').first().click();
+    await page.locator('.task-item', { hasText: 'Fix the About link' }).getByRole('link').first().click();
     await expect(page).toHaveURL(/\/tasks\/6$/);
     await expect(page.locator('#task-detail')).toBeVisible();
 
@@ -215,16 +215,16 @@ test.describe('Reference Demo SPA (TaskBoard)', () => {
 
   test('settings theme signal applies to the persistent document', async ({ page }) => {
     await page.goto('/settings');
-    await page.getByRole('button', { name: 'Tema oscuro' }).click();
-    await expect(page.locator('[data-text="$theme"]')).toHaveText('oscuro');
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'oscuro');
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await expect(page.locator('[data-text="$theme"]')).toHaveText('dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
   test('web component hydrates its initial state from the JSON bridge', async ({ page }) => {
     await page.goto('/');
     const pad = page.locator('omephy-pad');
     const seeded = await pad.evaluate((el) => el.shadowRoot.querySelector('#wc-input')?.value);
-    expect(seeded).toBe('Nota semilla desde PHP (JSON)');
+    expect(seeded).toBe('Seed note from PHP (JSON)');
   });
 });
 
@@ -241,7 +241,7 @@ test.describe('Upgrade v2 Fase 2', () => {
     await expect(page.locator('[data-docs-layout]')).toBeVisible();
     await expect(page.locator('[data-docs-layout]')).toContainText('getting-started');
 
-    await page.getByRole('link', { name: 'Referencia de API' }).click();
+    await page.getByRole('link', { name: 'API reference' }).click();
     await expect(page).toHaveURL(/\/docs\/api-reference$/);
     await expect(page.locator('[data-docs-layout]')).toContainText('api-reference');
 
@@ -262,11 +262,11 @@ test.describe('Upgrade v2 Fase 2', () => {
       window.__omephyAppNode = document.getElementById('omephy-app');
     });
 
-    await page.getByPlaceholder('Buscar tareas…').fill('informe');
-    await page.getByRole('button', { name: 'Filtrar', exact: true }).click();
+    await page.getByPlaceholder('Search tasks…').fill('weekly');
+    await page.getByRole('button', { name: 'Filter', exact: true }).click();
 
-    await expect(page).toHaveURL(/\/tasks\?q=informe/);
-    await expect(page.locator('#task-list')).toContainText('Preparar el informe semanal');
+    await expect(page).toHaveURL(/\/tasks\?q=weekly/);
+    await expect(page.locator('#task-list')).toContainText('Prepare the weekly report');
     const sameNode = await page.evaluate(() => window.__omephyAppNode === document.getElementById('omephy-app'));
     expect(sameNode).toBe(true);
   });
@@ -278,7 +278,7 @@ test.describe('Upgrade v2 Fase 2', () => {
       await route.continue();
     });
 
-    await page.getByRole('link', { name: 'Acerca', exact: true }).click();
+    await page.getByRole('link', { name: 'About', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-omephy-loading', 'true');
     await expect(page).toHaveURL(/\/about$/);
     await expect(page.locator('html')).not.toHaveAttribute('data-omephy-loading', 'true');
@@ -298,10 +298,10 @@ test.describe('Upgrade v2 Fase 2', () => {
       await route.continue();
     });
 
-    await page.getByRole('link', { name: 'Acerca', exact: true }).click();
+    await page.getByRole('link', { name: 'About', exact: true }).click();
     await expect(page).toHaveURL(/\/products$/);
-    await expect(page).toHaveTitle(/Productos/);
-    await expect(page.getByText('Productos (File-Based Routing)')).toBeVisible();
+    await expect(page).toHaveTitle(/Products/);
+    await expect(page.getByText('Products (File-Based Routing)')).toBeVisible();
   });
 });
 
@@ -323,20 +323,20 @@ test.describe('Upgrade v2 Fase 3', () => {
     // Shell arrives immediately with the slow region still pending
     // (producers run sequentially: fast ~300 ms, then slow ~900 ms).
     await expect(page.getByText('Streaming SSR (Suspense-like)')).toBeVisible();
-    await expect(page.locator('#stream-slow')).toContainText('Resolviendo bloque lento');
+    await expect(page.locator('#stream-slow')).toContainText('Resolving slow block');
 
     // Regions then patch in progressively over the same SSE stream.
-    await expect(page.locator('#stream-fast')).toContainText('Bloque rápido resuelto');
-    await expect(page.locator('#stream-slow')).toContainText('Bloque lento resuelto');
+    await expect(page.locator('#stream-fast')).toContainText('Fast block resolved');
+    await expect(page.locator('#stream-slow')).toContainText('Slow block resolved');
 
     expect(errors).toEqual([]);
   });
 
   test('direct load of the streaming page resolves regions without fallbacks', async ({ page }) => {
     await page.goto('/streaming');
-    await expect(page.locator('#stream-fast')).toContainText('Bloque rápido resuelto');
-    await expect(page.locator('#stream-slow')).toContainText('Bloque lento resuelto');
-    await expect(page.locator('body')).not.toContainText('Resolviendo bloque');
+    await expect(page.locator('#stream-fast')).toContainText('Fast block resolved');
+    await expect(page.locator('#stream-slow')).toContainText('Slow block resolved');
+    await expect(page.locator('body')).not.toContainText('Resolving block');
   });
 
   test('hover prefetches the link target and click reuses the cache', async ({ page }) => {
@@ -348,12 +348,12 @@ test.describe('Upgrade v2 Fase 3', () => {
     });
 
     await page.goto('/');
-    await page.getByRole('link', { name: 'Acerca', exact: true }).hover();
+    await page.getByRole('link', { name: 'About', exact: true }).hover();
     await expect.poll(() => aboutFetches).toBeGreaterThan(0);
 
-    await page.getByRole('link', { name: 'Acerca', exact: true }).click();
+    await page.getByRole('link', { name: 'About', exact: true }).click();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page.getByText('Acerca de Omephy')).toBeVisible();
+    await expect(page.getByText('About Omephy')).toBeVisible();
     expect(aboutFetches).toBe(1);
   });
 
@@ -363,7 +363,7 @@ test.describe('Upgrade v2 Fase 3', () => {
     const item = page.locator('.task-item[style="view-transition-name: task-1"]');
     await expect(item).toBeVisible();
 
-    await item.getByRole('link', { name: 'Preparar el informe semanal' }).click();
+    await item.getByRole('link', { name: 'Prepare the weekly report' }).click();
     await expect(page).toHaveURL(/\/tasks\/1$/);
     await expect(page.locator('#task-detail[style="view-transition-name: task-1"]')).toBeVisible();
   });
@@ -372,13 +372,13 @@ test.describe('Upgrade v2 Fase 3', () => {
 test.describe('Upgrade v2 Fase 5', () => {
   test('mutations without a valid Origin are rejected with 403; same-origin passes', async ({ page }) => {
     const blocked = await page.request.post('/tasks', {
-      form: { action: 'create', title: 'Mutación bloqueada', notes: '', priority: '3' },
+      form: { action: 'create', title: 'Blocked mutation', notes: '', priority: '3' },
       headers: { Origin: 'https://evil.example' },
     });
     expect(blocked.status()).toBe(403);
 
     const allowed = await page.request.post('/tasks', {
-      form: { action: 'create', title: 'Mutación permitida', notes: '', priority: '3' },
+      form: { action: 'create', title: 'Allowed mutation', notes: '', priority: '3' },
       headers: { Origin: 'http://127.0.0.1:8765' },
       maxRedirects: 0,
     });
@@ -392,27 +392,27 @@ test.describe('No-JS fallback', () => {
 
   test('direct URLs and links work without JavaScript', async ({ page }) => {
     await page.goto('/about');
-    await expect(page.getByText('Acerca de Omephy')).toBeVisible();
+    await expect(page.getByText('About Omephy')).toBeVisible();
 
-    await page.getByRole('link', { name: 'Productos', exact: true }).click();
+    await page.getByRole('link', { name: 'Products', exact: true }).click();
     await expect(page).toHaveURL(/\/products$/);
-    await expect(page.getByText('Productos (File-Based Routing)')).toBeVisible();
+    await expect(page.getByText('Products (File-Based Routing)')).toBeVisible();
   });
 
   test('tasks filtering and creation work as classic HTTP forms', async ({ page }) => {
-    const title = `Tarea sin JS ${Date.now()}`;
+    const title = `No-JS task ${Date.now()}`;
 
     // Independent of test order: earlier scenarios complete task #1, so
     // filter by a task that stays pending for the whole run.
-    await page.goto('/tasks?q=accesibilidad&status=pending');
-    await expect(page.locator('#task-list')).toContainText('Revisar la accesibilidad del tablero');
-    await expect(page.locator('#task-list')).not.toContainText('Revisar la navegación SPA');
+    await page.goto('/tasks?q=accessibility&status=pending');
+    await expect(page.locator('#task-list')).toContainText('Review board accessibility');
+    await expect(page.locator('#task-list')).not.toContainText('Review SPA navigation');
 
-    await page.getByPlaceholder('Título de la tarea').fill(title);
+    await page.getByPlaceholder('Task title').fill(title);
     await page.locator('omephy-priority-slider input[type="range"]').evaluate((el) => {
       el.value = '2';
     });
-    await page.getByRole('button', { name: 'Crear tarea' }).click();
+    await page.getByRole('button', { name: 'Create task' }).click();
     await expect(page).toHaveURL(/\/tasks$/);
     await expect(page.locator('#task-list')).toContainText(title);
   });
@@ -461,6 +461,6 @@ test.describe('Errors', () => {
       headers: { 'X-Omephy-Navigation': '1', Origin: 'http://127.0.0.1:8765' },
     });
     expect(del.status()).toBe(200);
-    expect(await del.text()).toContain('Acerca de Omephy');
+    expect(await del.text()).toContain('About Omephy');
   });
 });

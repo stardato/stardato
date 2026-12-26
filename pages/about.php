@@ -1,14 +1,14 @@
 <?php
-$setTitle('Acerca — Omephy SPA');
+$setTitle('About — Omephy SPA');
 ?>
 
-<?= $component('ui/card', ['title' => 'Acerca de Omephy'], function () use ($url, $e) { ?>
-    <p>Omephy es un prototipo de framework UI <strong>Hypermedia-first</strong> para construir aplicaciones SPA modernas con:</p>
+<?= $component('ui/card', ['title' => 'About Omephy'], function () use ($url, $e) { ?>
+    <p>Omephy is a prototype of a <strong>Hypermedia-first</strong> UI framework for building modern SPAs with:</p>
     <ul>
-        <li><strong>PHP 8.3+:</strong> Enrutador por archivos, layouts persistentes y componentes con props y slots.</li>
-        <li><strong>Datastar:</strong> Signals reactivas, peticiones declarativas y morphing del DOM vía SSE.</li>
-        <li><strong>APIs nativas:</strong> <code>History API</code> + <code>View Transitions API</code> en un script mínimo.</li>
-        <li><strong>Web Components nativos:</strong> Islas aisladas para interacción compleja a 60 FPS.</li>
+        <li><strong>PHP 8.3+:</strong> File-based router, persistent layouts, and components with props and slots.</li>
+        <li><strong>Datastar:</strong> Reactive signals, declarative requests, and DOM morphing over SSE.</li>
+        <li><strong>Native APIs:</strong> <code>History API</code> + <code>View Transitions API</code> in a minimal script.</li>
+        <li><strong>Native Web Components:</strong> Isolated islands for complex interaction at 60 FPS.</li>
     </ul>
-    <p><a class="btn" href="<?= $e($url('/products')) ?>">Ver catálogo de productos →</a></p>
+    <p><a class="btn" href="<?= $e($url('/products')) ?>">View the product catalog →</a></p>
 <?php }) ?>

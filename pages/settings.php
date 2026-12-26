@@ -1,29 +1,29 @@
 <?php
-$setTitle('Ajustes — Omephy Workspace');
+$setTitle('Settings — Omephy Workspace');
 ?>
 
 <section class="page-hero">
-    <h1>Ajustes y preferencias</h1>
-    <p>Esta vista demuestra la persistencia del shell <code>#omephy-app</code>: navega fuera y vuelve con Atrás/Adelante; la barra lateral y su hora de carga no se reinician.</p>
+    <h1>Settings & preferences</h1>
+    <p>This view demonstrates the persistence of the <code>#omephy-app</code> shell: navigate away and back with Back/Forward; the sidebar and its boot time are not reset.</p>
 </section>
 
 <div class="grid">
-    <?= $component('ui/card', ['title' => 'Tema de la interfaz (señal local)'], function () use ($url, $e) { ?>
-        <div data-signals="{theme: 'claro'}">
-            <p>Tema actual: <strong data-text="$theme"></strong></p>
+    <?= $component('ui/card', ['title' => 'Interface theme (local signal)'], function () use ($url, $e) { ?>
+        <div data-signals="{theme: 'light'}">
+            <p>Current theme: <strong data-text="$theme"></strong></p>
             <div class="actions">
-                <button class="btn" type="button" data-on:click="$theme = 'claro'; document.documentElement.dataset.theme = 'claro'">Tema claro</button>
-                <button class="btn" type="button" data-on:click="$theme = 'oscuro'; document.documentElement.dataset.theme = 'oscuro'">Tema oscuro</button>
+                <button class="btn" type="button" data-on:click="$theme = 'light'; document.documentElement.dataset.theme = 'light'">Light theme</button>
+                <button class="btn" type="button" data-on:click="$theme = 'dark'; document.documentElement.dataset.theme = 'dark'">Dark theme</button>
             </div>
-            <p class="task-meta">El cambio se aplica sobre el documento persistente sin recargar la página ni perder la navegación.</p>
+            <p class="task-meta">The change is applied to the persistent document without reloading the page or losing navigation state.</p>
         </div>
     <?php }) ?>
 
-    <?= $component('ui/card', ['title' => 'Acerca de esta demo'], function () use ($url, $e) { ?>
-        <p>Workspace de referencia construido solo con PHP, Datastar, APIs nativas del navegador y Web Components. Sin Node.js en producción y sin base de datos en el core.</p>
+    <?= $component('ui/card', ['title' => 'About this demo'], function () use ($url, $e) { ?>
+        <p>Reference workspace built only with PHP, Datastar, native browser APIs, and Web Components. No Node.js in production and no database in the core.</p>
         <div class="actions">
-            <a class="btn btn-primary" href="<?= $e($url('/tasks')) ?>">Abrir el tablero de tareas</a>
-            <a class="btn" href="<?= $e($url('/')) ?>">Volver al resumen</a>
+            <a class="btn btn-primary" href="<?= $e($url('/tasks')) ?>">Open the task board</a>
+            <a class="btn" href="<?= $e($url('/')) ?>">Back to overview</a>
         </div>
     <?php }) ?>
 </div>

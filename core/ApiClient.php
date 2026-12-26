@@ -58,14 +58,14 @@ final class ApiClient
 
     /**
      * Builds a client from the `api` section of config/app.php.
-     * STARDATO_API_BASE_URL (env) overrides `api.base_url`.
+     * OMEPHY_API_BASE_URL (env) overrides `api.base_url`.
      *
      * @param array<string, mixed> $config
      */
     public static function fromConfig(array $config, ?callable $transport = null): self
     {
         $api = isset($config['api']) && is_array($config['api']) ? $config['api'] : [];
-        $fromEnv = getenv('STARDATO_API_BASE_URL');
+        $fromEnv = getenv('OMEPHY_API_BASE_URL');
         $baseUrl = (is_string($fromEnv) && $fromEnv !== '')
             ? $fromEnv
             : (string) ($api['base_url'] ?? '');
@@ -216,7 +216,7 @@ final class ApiClient
         }
 
         if (trim($this->baseUrl) === '') {
-            throw new \InvalidArgumentException('ApiClient base URL is not configured (api.base_url / STARDATO_API_BASE_URL).');
+            throw new \InvalidArgumentException('ApiClient base URL is not configured (api.base_url / OMEPHY_API_BASE_URL).');
         }
 
         $url = rtrim($this->baseUrl, '/') . '/' . ltrim($path, '/');

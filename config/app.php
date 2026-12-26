@@ -27,7 +27,7 @@ return [
         'manifest' => '',
     ],
     // BFF ApiClient (Fase 1, v2). base_url can be overridden with the
-    // STARDATO_API_BASE_URL environment variable.
+    // OMEPHY_API_BASE_URL environment variable.
     'api' => [
         'base_url' => '',
         'timeout' => 5.0,

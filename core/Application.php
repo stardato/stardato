@@ -151,7 +151,7 @@ final class Application
         }
 
         if (!$this->isAllowedOrigin($request)) {
-            throw new HttpException(403, 'Origen de la petición no permitido.');
+            throw new HttpException(403, 'Request origin not allowed.');
         }
     }
 
@@ -239,7 +239,7 @@ final class Application
         $safeMsg = $renderer->escape($message ?: "Error $status");
         $body = "<section class=\"omephy-error\"><h1>$status</h1><p>$safeMsg</p><a href=\""
             . $renderer->escape($renderer->url('/'))
-            . "\">Volver al inicio</a></section>";
+            . "\">Back to home</a></section>";
         $title = "Error $status — Omephy";
         $debug = (bool) ($this->config['debug'] ?? false);
 
@@ -294,7 +294,7 @@ final class Application
         try {
             $html = $renderer->renderLayout('app', $body, $title);
         } catch (\Throwable) {
-            $html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Error ' . $status
+            $html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Error ' . $status
                 . '</title></head><body>' . $body . '</body></html>';
         }
 
@@ -373,14 +373,14 @@ final class Application
     {
         $frames = '';
         foreach (array_slice($throwable->getTrace(), 0, 8) as $frame) {
-            $where = (string) ($frame['file'] ?? 'sin archivo') . ':' . (string) ($frame['line'] ?? '?');
+            $where = (string) ($frame['file'] ?? 'no file') . ':' . (string) ($frame['line'] ?? '?');
             $fn = ((isset($frame['class']) ? $frame['class'] . ($frame['type'] ?? '::') : '') . ($frame['function'] ?? '{main}'));
             $frames .= '<li><code>' . $renderer->escape($fn) . '</code> en '
                 . $renderer->escape($where) . '</li>';
         }
 
         return '<section class="omephy-error-overlay" role="alert">'
-            . '<h1>500 — Error del servidor (debug)</h1>'
+            . '<h1>500 — Server error (debug)</h1>'
             . '<p><strong>' . $renderer->escape($throwable::class) . '</strong>: '
             . $renderer->escape($throwable->getMessage()) . '</p>'
             . '<p>' . $renderer->escape($throwable->getFile()) . ':' . $throwable->getLine() . '</p>'

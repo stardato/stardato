@@ -8,13 +8,13 @@ $completed = $task['status'] === 'completed';
 <div id="task-detail" class="card" style="<?= $e($vtName('task-' . $task['id'])) ?>">
     <div class="card-header">
         <h2><?= $e($task['title']) ?></h2>
-        <span class="badge badge-status-<?= $e($task['status']) ?>"><?= $completed ? 'Completada' : 'Pendiente' ?></span>
-        <span class="badge badge-priority">Prioridad <?= $e(\Omephy\Demo\TaskStore::priorityLabel((int) $task['priority'])) ?> (<?= (int) $task['priority'] ?>)</span>
+        <span class="badge badge-status-<?= $e($task['status']) ?>"><?= $completed ? 'Completed' : 'Pending' ?></span>
+        <span class="badge badge-priority">Priority <?= $e(\Omephy\Demo\TaskStore::priorityLabel((int) $task['priority'])) ?> (<?= (int) $task['priority'] ?>)</span>
     </div>
 
     <p class="task-meta">
-        Creada: <time datetime="<?= $e($task['created_at']) ?>"><?= $e($task['created_at']) ?></time>
-        · Actualizada: <time datetime="<?= $e($task['updated_at']) ?>"><?= $e($task['updated_at']) ?></time>
+        Created: <time datetime="<?= $e($task['created_at']) ?>"><?= $e($task['created_at']) ?></time>
+        · Updated: <time datetime="<?= $e($task['updated_at']) ?>"><?= $e($task['updated_at']) ?></time>
     </p>
 
     <div id="task-detail-errors">
@@ -33,20 +33,20 @@ $completed = $task['status'] === 'completed';
         <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
 
         <label class="field">
-            Título
+            Title
             <input type="text" name="title" value="<?= $e($task['title']) ?>" data-bind="editTitle">
         </label>
 
         <label class="field">
-            Notas
+            Notes
             <textarea name="notes" rows="4" data-bind="editNotes"><?= $e($task['notes']) ?></textarea>
         </label>
 
         <label class="field">
-            Estado
+            Status
             <select name="status" data-bind="editStatus">
-                <option value="pending"<?= $completed ? '' : ' selected' ?>>Pendiente</option>
-                <option value="completed"<?= $completed ? ' selected' : '' ?>>Completada</option>
+                <option value="pending"<?= $completed ? '' : ' selected' ?>>Pending</option>
+                <option value="completed"<?= $completed ? ' selected' : '' ?>>Completed</option>
             </select>
         </label>
 
@@ -54,12 +54,12 @@ $completed = $task['status'] === 'completed';
             'value' => (int) $task['priority'],
             'name' => 'priority',
             'bind' => 'editPriority',
-            'label' => 'Prioridad (60 FPS)',
+            'label' => 'Priority (60 FPS)',
         ]) ?>
 
         <div class="actions">
-            <button class="btn btn-primary" type="submit">Guardar cambios</button>
-            <a class="btn" href="<?= $e($url('/tasks')) ?>">← Volver al tablero</a>
+            <button class="btn btn-primary" type="submit">Save changes</button>
+            <a class="btn" href="<?= $e($url('/tasks')) ?>">← Back to the board</a>
         </div>
     </form>
 </div>

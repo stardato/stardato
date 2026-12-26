@@ -1,7 +1,7 @@
 <?php
 $value = max(1, min(5, (int) ($props['value'] ?? 3)));
 $name = (string) ($props['name'] ?? 'priority');
-$label = (string) ($props['label'] ?? 'Prioridad');
+$label = (string) ($props['label'] ?? 'Priority');
 $bind = (string) ($props['bind'] ?? '');
 $labelText = \Omephy\Demo\TaskStore::priorityLabel($value);
 ?>

@@ -1,8 +1,8 @@
 [
     {
         "id": 1,
-        "title": "Preparar el informe semanal",
-        "notes": "Incluir métricas del tablero y capturas de la navegación SPA.",
+        "title": "Prepare the weekly report",
+        "notes": "Include board metrics and SPA navigation screenshots.",
         "status": "pending",
         "priority": 4,
         "created_at": "2026-12-20T09:00:00+01:00",
@@ -10,8 +10,8 @@
     },
     {
         "id": 2,
-        "title": "Revisar la navegación SPA",
-        "notes": "Comprobar popstate, título y restauración de scroll.",
+        "title": "Review SPA navigation",
+        "notes": "Check popstate, title, and scroll restoration.",
         "status": "completed",
         "priority": 3,
         "created_at": "2026-12-20T11:00:00+01:00",
@@ -19,8 +19,8 @@
     },
     {
         "id": 3,
-        "title": "Actualizar el catálogo de productos",
-        "notes": "Sincronizar precios con la fuente externa de ejemplo.",
+        "title": "Update the product catalog",
+        "notes": "Sync prices with the sample external source.",
         "status": "pending",
         "priority": 2,
         "created_at": "2026-12-21T08:15:00+01:00",
@@ -28,8 +28,8 @@
     },
     {
         "id": 4,
-        "title": "Probar el filtrado en vivo con Datastar",
-        "notes": "Buscar por «Datastar» debe mostrar esta tarea al instante.",
+        "title": "Test live filtering with Datastar",
+        "notes": "Searching for \"Datastar\" must show this task instantly.",
         "status": "pending",
         "priority": 5,
         "created_at": "2026-12-21T15:40:00+01:00",
@@ -37,8 +37,8 @@
     },
     {
         "id": 5,
-        "title": "Documentar el Web Component de prioridad",
-        "notes": "Contrato props-down/events-up y protección frente al morphing.",
+        "title": "Document the priority Web Component",
+        "notes": "Props-down/events-up contract and morph protection.",
         "status": "completed",
         "priority": 3,
         "created_at": "2026-12-22T09:20:00+01:00",
@@ -46,8 +46,8 @@
     },
     {
         "id": 6,
-        "title": "Corregir el enlace de Acerca",
-        "notes": "Verificar la ruta /about desde el menú lateral.",
+        "title": "Fix the About link",
+        "notes": "Verify the /about route from the sidebar menu.",
         "status": "pending",
         "priority": 1,
         "created_at": "2026-12-22T10:10:00+01:00",
@@ -55,8 +55,8 @@
     },
     {
         "id": 7,
-        "title": "Revisar la accesibilidad del tablero",
-        "notes": "Contraste de badges y foco visible en el slider.",
+        "title": "Review board accessibility",
+        "notes": "Badge contrast and visible focus on the slider.",
         "status": "pending",
         "priority": 4,
         "created_at": "2026-12-22T13:00:00+01:00",
@@ -64,8 +64,8 @@
     },
     {
         "id": 8,
-        "title": "Publicar notas de la versión",
-        "notes": "Resumen de la demo SPA de referencia para el README.",
+        "title": "Publish the release notes",
+        "notes": "Summary of the reference SPA demo for the README.",
         "status": "completed",
         "priority": 2,
         "created_at": "2026-12-23T08:00:00+01:00",

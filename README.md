@@ -133,7 +133,7 @@ A realistic workspace built only with PHP, Datastar, native browser APIs and one
 | `/tasks/[id]` | Dynamic detail route: edit title/notes/status/priority with the same slider island (`data-ignore-morph`, *props down, events up*) |
 | `/settings` | Local preference signal applied to the persistent `#omephy-app` shell |
 
-Demo data lives outside the core in [`demo/`](demo/TaskStore.php): `demo/tasks.seed.json` is copied to the gitignored `data/tasks.json` on first use (delete it to reseed). Tests isolate the store with the `STARDATO_DEMO_DATA` env var. With JavaScript disabled, filtering and form submission keep working as classic HTTP requests (Post/Redirect/Get).
+Demo data lives outside the core in [`demo/`](demo/TaskStore.php): `demo/tasks.seed.json` is copied to the gitignored `data/tasks.json` on first use (delete it to reseed). Tests isolate the store with the `OMEPHY_DEMO_DATA` env var. With JavaScript disabled, filtering and form submission keep working as classic HTTP requests (Post/Redirect/Get).
 
 Total client JavaScript: **≈49 KB raw / ≈18.5 KB gzip** (Datastar bundle + `navigation.js` + two small Web Components), zero Node.js in production.
 
@@ -206,7 +206,7 @@ return $datastar->sse(static function ($sse) use ($next, $time): void {
 
 ## Consuming External APIs (BFF)
 
-Pages act as a thin BFF over any external REST/JSON backend (Laravel, Symfony, ASP.NET Core, …) through `$api`, exposed by the renderer next to `$datastar`. Configure `api.base_url` in `config/app.php` (or the `STARDATO_API_BASE_URL` env var); Omephy itself still owns no database, auth or business logic.
+Pages act as a thin BFF over any external REST/JSON backend (Laravel, Symfony, ASP.NET Core, …) through `$api`, exposed by the renderer next to `$datastar`. Configure `api.base_url` in `config/app.php` (or the `OMEPHY_API_BASE_URL` env var); Omephy itself still owns no database, auth or business logic.
 
 ```php
 <?php $setTitle('Productos — Omephy SPA'); ?>

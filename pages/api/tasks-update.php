@@ -46,7 +46,7 @@ try {
 if ($updated === null) {
     return $datastar->sse(static function ($sse): void {
         $sse->patchElements(
-            '<div id="task-detail-errors"><p class="form-error" role="alert">Tarea no encontrada.</p></div>',
+            '<div id="task-detail-errors"><p class="form-error" role="alert">Task not found.</p></div>',
             ['selector' => '#task-detail-errors'],
         );
     });

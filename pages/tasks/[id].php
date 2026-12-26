@@ -30,10 +30,10 @@ if ($request->method() === 'POST' && !$request->isDatastar() && $task !== null) 
 }
 
 if ($task === null) {
-    throw new \Omephy\HttpException(404, 'Tarea no encontrada.');
+    throw new \Omephy\HttpException(404, 'Task not found.');
 }
 
-$setTitle('Tarea #' . $id . ' — Omephy Workspace');
+$setTitle('Task #' . $id . ' — Omephy Workspace');
 
 $error = (string) $request->query('error', '');
 $saved = $request->query('saved') !== null;
@@ -62,7 +62,7 @@ $signalsJson = $e(json_encode([
 
 <div data-signals="<?= $signalsJson ?>">
     <?php if ($saved): ?>
-        <p class="form-success" role="status">Cambios guardados.</p>
+        <p class="form-success" role="status">Changes saved.</p>
     <?php endif; ?>
 
     <?= $component('tasks/task-detail', ['task' => $task, 'error' => $error]) ?>

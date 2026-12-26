@@ -264,8 +264,8 @@ final class ApiClientTest extends TestCase
 
     public function testFromConfigUsesEnvBaseUrlOverConfig(): void
     {
-        $previous = getenv('STARDATO_API_BASE_URL');
-        putenv('STARDATO_API_BASE_URL=http://env.test/api');
+        $previous = getenv('OMEPHY_API_BASE_URL');
+        putenv('OMEPHY_API_BASE_URL=http://env.test/api');
 
         try {
             $calls = [];
@@ -279,9 +279,9 @@ final class ApiClientTest extends TestCase
             $this->assertSame('http://env.test/api/ping', $calls[0]['url']);
         } finally {
             if ($previous === false) {
-                putenv('STARDATO_API_BASE_URL');
+                putenv('OMEPHY_API_BASE_URL');
             } else {
-                putenv('STARDATO_API_BASE_URL=' . $previous);
+                putenv('OMEPHY_API_BASE_URL=' . $previous);
             }
         }
     }

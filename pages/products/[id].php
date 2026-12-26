@@ -1,10 +1,10 @@
 <?php
 $id = $params['id'] ?? '0';
-$setTitle("Producto #$id — Omephy SPA");
+$setTitle("Product #$id — Omephy SPA");
 ?>
 
-<?= $component('ui/card', ['title' => "Detalle del Producto #$id"], function () use ($id, $url, $e) { ?>
-    <p>Parámetro dinámico resuelto desde <code>pages/products/[id].php</code>: <strong>id = <?= $e($id) ?></strong></p>
-    <p>Prueba usar los botones <strong>Atrás / Adelante</strong> del navegador para comprobar <code>popstate</code>.</p>
-    <a class="btn" href="<?= $e($url('/products')) ?>">← Volver a productos</a>
+<?= $component('ui/card', ['title' => "Product Details #$id"], function () use ($id, $url, $e) { ?>
+    <p>Dynamic parameter resolved from <code>pages/products/[id].php</code>: <strong>id = <?= $e($id) ?></strong></p>
+    <p>Try the browser's <strong>Back / Forward</strong> buttons to check <code>popstate</code>.</p>
+    <a class="btn" href="<?= $e($url('/products')) ?>">← Back to products</a>
 <?php }) ?>

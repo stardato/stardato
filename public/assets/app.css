@@ -11,7 +11,7 @@
     --error-border: #dc2626;
 }
 
-:root[data-theme="oscuro"] {
+:root[data-theme="dark"] {
     --bg: #0b1220;
     --surface: #16213a;
     --text: #e2e8f0;
@@ -166,6 +166,8 @@ body {
 .server-box.updated {
     background: #ecfdf5;
     border-color: #10b981;
+    border-color: #2c413a;
+    
 }
 
 .site-footer {

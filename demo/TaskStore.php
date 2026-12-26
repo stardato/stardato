@@ -9,7 +9,7 @@ namespace Omephy\Demo;
 // It mimics an external JSON API the pages consume like a React frontend
 // would consume a REST backend. Runtime data goes to data/tasks.json
 // (gitignored, seeded from demo/tasks.seed.json on first use); tests and
-// the E2E server override the location with STARDATO_DEMO_DATA.
+// the E2E server override the location with OMEPHY_DEMO_DATA.
 final class TaskStore
 {
     /** @var list<string> */
@@ -123,7 +123,7 @@ final class TaskStore
 
             $status = (string) ($fields['status'] ?? $task['status']);
             if (!in_array($status, self::STATUSES, true)) {
-                throw new \InvalidArgumentException('Estado de tarea no válido.');
+                throw new \InvalidArgumentException('Invalid task status.');
             }
 
             [$title, $notes, $priority] = $this->validate(
@@ -173,9 +173,9 @@ final class TaskStore
     public static function priorityLabel(int $priority): string
     {
         return match (true) {
-            $priority >= 4 => 'Alta',
+            $priority >= 4 => 'High',
             $priority === 3 => 'Normal',
-            default => 'Baja',
+            default => 'Low',
         };
     }
 
@@ -188,19 +188,19 @@ final class TaskStore
         $notes = trim($notes);
 
         if ($title === '') {
-            throw new \InvalidArgumentException('El título de la tarea es obligatorio.');
+            throw new \InvalidArgumentException('The task title is required.');
         }
 
         if (mb_strlen($title) > 120) {
-            throw new \InvalidArgumentException('El título no puede superar los 120 caracteres.');
+            throw new \InvalidArgumentException('The title cannot exceed 120 characters.');
         }
 
         if (mb_strlen($notes) > 2000) {
-            throw new \InvalidArgumentException('Las notas no pueden superar los 2000 caracteres.');
+            throw new \InvalidArgumentException('Notes cannot exceed 2000 characters.');
         }
 
         if ($priority < 1 || $priority > 5) {
-            throw new \InvalidArgumentException('La prioridad debe estar entre 1 y 5.');
+            throw new \InvalidArgumentException('Priority must be between 1 and 5.');
         }
 
         return [$title, $notes, $priority];
@@ -212,7 +212,7 @@ final class TaskStore
             return $this->path;
         }
 
-        $fromEnv = getenv('STARDATO_DEMO_DATA');
+        $fromEnv = getenv('OMEPHY_DEMO_DATA');
         if (is_string($fromEnv) && $fromEnv !== '') {
             return $fromEnv;
         }

@@ -5,7 +5,7 @@
 // the <output> label and emits `priority-change` CustomEvents that Datastar
 // consumes via data-on:priority-change. data-ignore-morph (set in PHP)
 // protects it from Datastar morphing resetting its internal state.
-const PRIORITY_LABELS = { 1: 'Baja', 2: 'Baja', 3: 'Normal', 4: 'Alta', 5: 'Alta' };
+const PRIORITY_LABELS = { 1: 'Low', 2: 'Low', 3: 'Normal', 4: 'High', 5: 'High' };
 
 class OmephyPrioritySlider extends HTMLElement {
     static get observedAttributes() {

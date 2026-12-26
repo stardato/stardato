@@ -7,7 +7,7 @@ class OmephyPad extends HTMLElement {
         super();
         this.attachShadow({ mode: 'open' });
         this._clicks = 0;
-        this._note = 'Escribe aquí (estado interno aislado)...';
+        this._note = 'Write here (isolated internal state)...';
         this._built = false;
         this._abort = null;
         this._labelEl = null;
@@ -113,10 +113,10 @@ class OmephyPad extends HTMLElement {
             </style>
             <div class="row">
                 <strong id="wc-label"></strong>
-                <button type="button" id="wc-btn">Clics internos: <span id="wc-count">0</span></button>
+                <button type="button" id="wc-btn">Internal clicks: <span id="wc-count">0</span></button>
             </div>
             <input id="wc-input" type="text" />
-            <small>Si Datastar actualiza el bloque de servidor, este texto y contador no se pierden.</small>
+            <small>If Datastar updates the server block, this text and counter are not lost.</small>
         `;
 
         this.shadowRoot.appendChild(template.content.cloneNode(true));

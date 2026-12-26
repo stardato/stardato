@@ -25,12 +25,12 @@ final class ApplicationTest extends TestCase
         $this->demoDataFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR
             . 'omephy-demo-' . str_replace('.', '', uniqid('', true)) . '.json';
         copy(dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'demo' . DIRECTORY_SEPARATOR . 'tasks.seed.json', $this->demoDataFile);
-        putenv('STARDATO_DEMO_DATA=' . $this->demoDataFile);
+        putenv('OMEPHY_DEMO_DATA=' . $this->demoDataFile);
     }
 
     protected function tearDown(): void
     {
-        putenv('STARDATO_DEMO_DATA');
+        putenv('OMEPHY_DEMO_DATA');
 
         if ($this->demoDataFile !== null && is_file($this->demoDataFile)) {
             unlink($this->demoDataFile);
@@ -59,7 +59,7 @@ final class ApplicationTest extends TestCase
         $headers = $response->headers();
         $this->assertSame('text/event-stream', $headers['Content-Type'] ?? null);
         $this->assertArrayHasKey('X-Omephy-Title', $headers);
-        $this->assertSame('Inicio — Omephy SPA', rawurldecode($headers['X-Omephy-Title']));
+        $this->assertSame('Home — Omephy SPA', rawurldecode($headers['X-Omephy-Title']));
 
         $output = $this->captureStream($response);
 
@@ -136,7 +136,7 @@ final class ApplicationTest extends TestCase
         $response = $this->app->handle($this->request('POST', '/about'));
 
         $this->assertSame(200, $response->status());
-        $this->assertStringContainsString('Acerca de Omephy', $response->content());
+        $this->assertStringContainsString('About Omephy', $response->content());
     }
 
     public function testServerPingSsePatchesElementsAndSignals(): void
@@ -167,7 +167,7 @@ final class ApplicationTest extends TestCase
 
         $this->assertStringContainsString('event: datastar-patch-elements', $output);
         $this->assertStringContainsString('id="server-output"', $output);
-        $this->assertStringContainsString('Nuevo count: <strong>8</strong>', $output);
+        $this->assertStringContainsString('New count: <strong>8</strong>', $output);
         $this->assertStringContainsString('event: datastar-patch-signals', $output);
         $this->assertStringContainsString('data: signals {"count":8}', $output);
     }
@@ -282,11 +282,11 @@ final class ApplicationTest extends TestCase
         $response = $this->app->handle($this->request('GET', '/'));
 
         $this->assertSame(200, $response->status());
-        $this->assertStringContainsString('Tareas totales', $response->content());
-        $this->assertStringContainsString('Pendientes', $response->content());
-        $this->assertStringContainsString('Completadas', $response->content());
-        $this->assertStringContainsString('Actividad reciente', $response->content());
-        $this->assertStringContainsString('Preparar el informe semanal', $response->content());
+        $this->assertStringContainsString('Total tasks', $response->content());
+        $this->assertStringContainsString('Pending', $response->content());
+        $this->assertStringContainsString('Completed', $response->content());
+        $this->assertStringContainsString('Recent activity', $response->content());
+        $this->assertStringContainsString('Prepare the weekly report', $response->content());
         $this->assertStringContainsString('/tasks', $response->content());
     }
 
@@ -295,11 +295,11 @@ final class ApplicationTest extends TestCase
         $response = $this->app->handle($this->request('GET', '/tasks'));
 
         $this->assertSame(200, $response->status());
-        $this->assertStringContainsString('<title>Tareas — Omephy Workspace</title>', $response->content());
+        $this->assertStringContainsString('<title>Tasks — Omephy Workspace</title>', $response->content());
         $this->assertStringContainsString('id="task-list"', $response->content());
-        $this->assertStringContainsString('Preparar el informe semanal', $response->content());
+        $this->assertStringContainsString('Prepare the weekly report', $response->content());
         $this->assertStringContainsString('data-on:input__debounce.500ms', $response->content());
-        $this->assertStringContainsString('>Pendientes</button>', $response->content());
+        $this->assertStringContainsString('>Pending</button>', $response->content());
         $this->assertStringContainsString('id="task-create-errors"', $response->content());
         $this->assertStringContainsString('omephy-priority-slider', $response->content());
         $this->assertStringContainsString('data-ignore-morph', $response->content());
@@ -307,12 +307,12 @@ final class ApplicationTest extends TestCase
 
     public function testTasksPageFiltersByQueryParamsWithoutJavaScript(): void
     {
-        $pending = $this->app->handle($this->request('GET', '/tasks', query: ['q' => 'informe', 'status' => 'pending']));
-        $this->assertStringContainsString('Preparar el informe semanal', $pending->content());
+        $pending = $this->app->handle($this->request('GET', '/tasks', query: ['q' => 'weekly', 'status' => 'pending']));
+        $this->assertStringContainsString('Prepare the weekly report', $pending->content());
 
-        $completed = $this->app->handle($this->request('GET', '/tasks', query: ['q' => 'informe', 'status' => 'completed']));
-        $this->assertStringNotContainsString('Preparar el informe semanal', $completed->content());
-        $this->assertStringContainsString('Sin tareas para este filtro', $completed->content());
+        $completed = $this->app->handle($this->request('GET', '/tasks', query: ['q' => 'weekly', 'status' => 'completed']));
+        $this->assertStringNotContainsString('Prepare the weekly report', $completed->content());
+        $this->assertStringContainsString('No tasks for this filter', $completed->content());
     }
 
     public function testSpaNavigationToTasksReturnsPatchFragmentAndTitle(): void
@@ -320,11 +320,11 @@ final class ApplicationTest extends TestCase
         $response = $this->app->handle($this->request('GET', '/tasks', spa: true));
 
         $this->assertSame(200, $response->status());
-        $this->assertSame('Tareas — Omephy Workspace', rawurldecode($response->headers()['X-Omephy-Title'] ?? ''));
+        $this->assertSame('Tasks — Omephy Workspace', rawurldecode($response->headers()['X-Omephy-Title'] ?? ''));
 
         $output = $this->captureStream($response);
         $this->assertStringContainsString('event: datastar-patch-elements', $output);
-        $this->assertStringContainsString('Tablero de tareas', $output);
+        $this->assertStringContainsString('Task board', $output);
         $this->assertStringNotContainsString('<!DOCTYPE html>', $output);
     }
 
@@ -333,10 +333,10 @@ final class ApplicationTest extends TestCase
         $response = $this->app->handle($this->request('GET', '/tasks/4'));
 
         $this->assertSame(200, $response->status());
-        $this->assertStringContainsString('<title>Tarea #4 — Omephy Workspace</title>', $response->content());
-        $this->assertStringContainsString('Probar el filtrado en vivo con Datastar', $response->content());
+        $this->assertStringContainsString('<title>Task #4 — Omephy Workspace</title>', $response->content());
+        $this->assertStringContainsString('Test live filtering with Datastar', $response->content());
         $this->assertStringContainsString('id="task-detail"', $response->content());
-        $this->assertStringContainsString('Guardar cambios', $response->content());
+        $this->assertStringContainsString('Save changes', $response->content());
         $this->assertStringContainsString('omephy-priority-slider', $response->content());
         $this->assertStringContainsString('value="5"', $response->content());
     }
@@ -346,13 +346,13 @@ final class ApplicationTest extends TestCase
         $full = $this->app->handle($this->request('GET', '/tasks/9999'));
         $this->assertSame(404, $full->status());
         $this->assertStringContainsString('404', $full->content());
-        $this->assertStringContainsString('Tarea no encontrada.', $full->content());
+        $this->assertStringContainsString('Task not found.', $full->content());
 
         $spa = $this->app->handle($this->request('GET', '/tasks/9999', spa: true));
         $this->assertSame(404, $spa->status());
         $output = $this->captureStream($spa);
         $this->assertStringContainsString('event: datastar-patch-elements', $output);
-        $this->assertStringContainsString('Tarea no encontrada.', $output);
+        $this->assertStringContainsString('Task not found.', $output);
     }
 
     public function testSettingsPageShowsPreferences(): void
@@ -360,9 +360,9 @@ final class ApplicationTest extends TestCase
         $response = $this->app->handle($this->request('GET', '/settings'));
 
         $this->assertSame(200, $response->status());
-        $this->assertStringContainsString('<title>Ajustes — Omephy Workspace</title>', $response->content());
-        $this->assertStringContainsString('Ajustes y preferencias', $response->content());
-        $this->assertStringContainsString('Tema oscuro', $response->content());
+        $this->assertStringContainsString('<title>Settings — Omephy Workspace</title>', $response->content());
+        $this->assertStringContainsString('Settings & preferences', $response->content());
+        $this->assertStringContainsString('Dark theme', $response->content());
     }
 
     public function testCreateTaskViaPlainPostRedirectsAndPersists(): void
@@ -398,7 +398,7 @@ final class ApplicationTest extends TestCase
         parse_str((string) parse_url($location, PHP_URL_QUERY), $query);
         $form = $this->app->handle($this->request('GET', '/tasks', query: $query));
 
-        $this->assertStringContainsString('El título de la tarea es obligatorio.', $form->content());
+        $this->assertStringContainsString('The task title is required.', $form->content());
         $this->assertStringContainsString('borrador que no debe perderse', $form->content());
     }
 
@@ -419,8 +419,8 @@ final class ApplicationTest extends TestCase
 
         $this->assertStringContainsString('event: datastar-patch-elements', $output);
         $this->assertStringContainsString('data: selector #task-list', $output);
-        $this->assertStringContainsString('Probar el filtrado en vivo con Datastar', $output);
-        $this->assertStringNotContainsString('Preparar el informe semanal', $output);
+        $this->assertStringContainsString('Test live filtering with Datastar', $output);
+        $this->assertStringNotContainsString('Prepare the weekly report', $output);
         $this->assertStringContainsString('event: datastar-patch-signals', $output);
         $this->assertStringContainsString('"taskShown":1', $output);
         $this->assertStringContainsString('"taskTotal":8', $output);
@@ -440,7 +440,7 @@ final class ApplicationTest extends TestCase
         });
 
         $this->assertStringContainsString('data: selector #task-create-errors', $output);
-        $this->assertStringContainsString('El título de la tarea es obligatorio.', $output);
+        $this->assertStringContainsString('The task title is required.', $output);
         $this->assertStringNotContainsString('data: selector #task-list', $output);
 
         $list = $this->app->handle($this->request('GET', '/tasks'));
@@ -489,7 +489,7 @@ final class ApplicationTest extends TestCase
         $this->assertStringContainsString('"taskPending":4', $output);
 
         $detail = $this->app->handle($this->request('GET', '/tasks/1'));
-        $this->assertStringContainsString('Completada', $detail->content());
+        $this->assertStringContainsString('Completed', $detail->content());
     }
 
     public function testUpdateEndpointValidationErrorPatchesOnlyTheErrorBlock(): void
@@ -511,7 +511,7 @@ final class ApplicationTest extends TestCase
         });
 
         $this->assertStringContainsString('data: selector #task-detail-errors', $output);
-        $this->assertStringContainsString('El título de la tarea es obligatorio.', $output);
+        $this->assertStringContainsString('The task title is required.', $output);
         $this->assertDoesNotMatchRegularExpression('/selector #task-detail\r?\n/', $output);
     }
 
@@ -535,7 +535,7 @@ final class ApplicationTest extends TestCase
 
         $this->assertStringContainsString('data: selector #task-detail', $output);
         $this->assertStringContainsString('Navegación SPA revisada a fondo', $output);
-        $this->assertStringContainsString('Alta (5)', $output);
+        $this->assertStringContainsString('High (5)', $output);
         $this->assertStringContainsString('"editPriority":5', $output);
 
         $detail = $this->app->handle($this->request('GET', '/tasks/2'));
@@ -728,12 +728,12 @@ final class ApplicationTest extends TestCase
     {
         $put = $this->app->handle($this->request('PUT', '/about'));
         $this->assertSame(200, $put->status());
-        $this->assertStringContainsString('Acerca de Omephy', $put->content());
+        $this->assertStringContainsString('About Omephy', $put->content());
 
         $delete = $this->app->handle($this->request('DELETE', '/about', spa: true));
         $this->assertSame(200, $delete->status());
         $output = $this->captureStream($delete);
-        $this->assertStringContainsString('Acerca de Omephy', $output);
+        $this->assertStringContainsString('About Omephy', $output);
     }
 
     public function testCatchAllDocsRouteRendersSlugInsideNestedLayout(): void
@@ -945,9 +945,9 @@ final class ApplicationTest extends TestCase
         $response = $this->app->handle($this->request('GET', '/streaming'));
 
         $this->assertSame(200, $response->status());
-        $this->assertStringContainsString('Bloque rápido resuelto', $response->content());
-        $this->assertStringContainsString('Bloque lento resuelto', $response->content());
-        $this->assertStringNotContainsString('Resolviendo bloque', $response->content());
+        $this->assertStringContainsString('Fast block resolved', $response->content());
+        $this->assertStringContainsString('Slow block resolved', $response->content());
+        $this->assertStringNotContainsString('Resolving block', $response->content());
     }
 
     public function testDeferredProducersRunInOrderAndFanOutConcurrentlyInsideEachProducer(): void
@@ -1022,7 +1022,7 @@ final class ApplicationTest extends TestCase
 
         $this->assertSame(403, $response->status());
         $this->assertStringContainsString('403', $response->content());
-        $this->assertStringContainsString('Origen de la petición no permitido.', $response->content());
+        $this->assertStringContainsString('Request origin not allowed.', $response->content());
 
         $list = $this->app->handle($this->request('GET', '/tasks'));
         $this->assertStringNotContainsString('Tarea bloqueada por CSRF', $list->content());

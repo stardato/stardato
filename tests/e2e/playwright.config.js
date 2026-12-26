@@ -23,7 +23,7 @@ module.exports = defineConfig({
     reuseExistingServer: false,
     timeout: 30_000,
     env: {
-      STARDATO_DEMO_DATA: demoData,
+      OMEPHY_DEMO_DATA: demoData,
     },
   },
 });

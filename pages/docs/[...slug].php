@@ -4,11 +4,11 @@ $setTitle('Docs: ' . $slug . ' — Omephy Workspace');
 ?>
 
 <article class="card">
-    <h1>Documentación: <?= $e($slug) ?></h1>
+    <h1>Documentation: <?= $e($slug) ?></h1>
     <p>
-        Ruta catch-all <code>pages/docs/[...slug].php</code>: el parámetro <code>slug</code>
-        recibe <strong><?= $e($slug) ?></strong> (soporta rutas profundas). Esta vista va envuelta
-        por el layout anidado <code>pages/docs/_layout.php</code>, que persiste al navegar entre
-        documentos mientras el shell <code>#omephy-app</code> no se reinicia.
+        Catch-all route <code>pages/docs/[...slug].php</code>: the <code>slug</code>
+        parameter receives <strong><?= $e($slug) ?></strong> (it supports deep paths). This view is wrapped
+        by the nested layout <code>pages/docs/_layout.php</code>, which persists while navigating between
+        documents as long as the <code>#omephy-app</code> shell is not reset.
     </p>
 </article>
